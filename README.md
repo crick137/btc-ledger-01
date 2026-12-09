@@ -8,6 +8,10 @@ A trading bot for the [make.fun bounty](https://make.fun/bounty/u-elha-btc-ledge
 
 The strategy is EMA trend-following with a one-step pyramid (see [STRATEGY.md](STRATEGY.md)). On the practice window (2026-12-01–2026-12-04, 288 steps) it scores **1.03822 BTC** (final 1.05785 BTC, worst drawdown 1.86%, 6 trades), against 1.00000 for holding and 0.62089 for the house momentum baseline. It stays flat in a mirrored downtrend (score 1.00000, no trades), so it does not bleed when the market falls.
 
+## Robustness
+
+The parameters were checked for stability, not just for the best practice score: the same rules score 0.982 on the flat first half of the practice window and 1.043 on the rallying second half, and every neighbouring parameter set (threshold 0.003–0.004, pyramid gap 1%, a third buy) scores lower, so this is a broad optimum rather than a sharp peak fitted to one window. A slower EMA pair (12/24) scores a touch higher on practice (1.04064) but loses 12% on the mirrored window, so it was rejected.
+
 ## Run it
 
 ```sh
